@@ -1,11 +1,15 @@
-import OrderItems from './components/OrderItems';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from '@/pages/Home';
+import OrderItems from '@/components/OrderItems/OrderItems.jsx';
 
 function App() {
     return (
-        <div style={{ maxWidth: 700, margin: '40px auto', padding: '0 16px', fontFamily: 'system-ui, sans-serif' }}>
-            <h1 style={{ fontSize: 20, marginBottom: 8 }}>Order Detail (Learning)</h1>
-            <OrderItems />
-        </div>
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/order-items" element={<OrderItems />} />
+            </Routes>
+        </BrowserRouter>
     );
 }
 
